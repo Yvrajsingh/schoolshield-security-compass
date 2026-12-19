@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FindingsRouteImport } from './routes/findings'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as InfrastructureSecurityRouteImport } from './routes/infrastructure-security'
+import { Route as LanSecurityRouteImport } from './routes/lan-security'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ServerSecurityRouteImport } from './routes/server-security'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as WebsiteSecurityRouteImport } from './routes/website-security'
+import { Route as WlanSecurityRouteImport } from './routes/wlan-security'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FindingsRoute = FindingsRouteImport.update({
+  id: '/findings',
+  path: '/findings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfrastructureSecurityRoute = InfrastructureSecurityRouteImport.update({
+  id: '/infrastructure-security',
+  path: '/infrastructure-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LanSecurityRoute = LanSecurityRouteImport.update({
+  id: '/lan-security',
+  path: '/lan-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServerSecurityRoute = ServerSecurityRouteImport.update({
+  id: '/server-security',
+  path: '/server-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebsiteSecurityRoute = WebsiteSecurityRouteImport.update({
+  id: '/website-security',
+  path: '/website-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WlanSecurityRoute = WlanSecurityRouteImport.update({
+  id: '/wlan-security',
+  path: '/wlan-security',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/findings': typeof FindingsRoute
+  '/history': typeof HistoryRoute
+  '/infrastructure-security': typeof InfrastructureSecurityRoute
+  '/lan-security': typeof LanSecurityRoute
+  '/reports': typeof ReportsRoute
+  '/server-security': typeof ServerSecurityRoute
+  '/settings': typeof SettingsRoute
+  '/website-security': typeof WebsiteSecurityRoute
+  '/wlan-security': typeof WlanSecurityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/findings': typeof FindingsRoute
+  '/history': typeof HistoryRoute
+  '/infrastructure-security': typeof InfrastructureSecurityRoute
+  '/lan-security': typeof LanSecurityRoute
+  '/reports': typeof ReportsRoute
+  '/server-security': typeof ServerSecurityRoute
+  '/settings': typeof SettingsRoute
+  '/website-security': typeof WebsiteSecurityRoute
+  '/wlan-security': typeof WlanSecurityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/findings': typeof FindingsRoute
+  '/history': typeof HistoryRoute
+  '/infrastructure-security': typeof InfrastructureSecurityRoute
+  '/lan-security': typeof LanSecurityRoute
+  '/reports': typeof ReportsRoute
+  '/server-security': typeof ServerSecurityRoute
+  '/settings': typeof SettingsRoute
+  '/website-security': typeof WebsiteSecurityRoute
+  '/wlan-security': typeof WlanSecurityRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/findings'
+    | '/history'
+    | '/infrastructure-security'
+    | '/lan-security'
+    | '/reports'
+    | '/server-security'
+    | '/settings'
+    | '/website-security'
+    | '/wlan-security'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/findings'
+    | '/history'
+    | '/infrastructure-security'
+    | '/lan-security'
+    | '/reports'
+    | '/server-security'
+    | '/settings'
+    | '/website-security'
+    | '/wlan-security'
+  id:
+    | '__root__'
+    | '/'
+    | '/findings'
+    | '/history'
+    | '/infrastructure-security'
+    | '/lan-security'
+    | '/reports'
+    | '/server-security'
+    | '/settings'
+    | '/website-security'
+    | '/wlan-security'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FindingsRoute: typeof FindingsRoute
+  HistoryRoute: typeof HistoryRoute
+  InfrastructureSecurityRoute: typeof InfrastructureSecurityRoute
+  LanSecurityRoute: typeof LanSecurityRoute
+  ReportsRoute: typeof ReportsRoute
+  ServerSecurityRoute: typeof ServerSecurityRoute
+  SettingsRoute: typeof SettingsRoute
+  WebsiteSecurityRoute: typeof WebsiteSecurityRoute
+  WlanSecurityRoute: typeof WlanSecurityRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/findings': {
+      id: '/findings'
+      path: '/findings'
+      fullPath: '/findings'
+      preLoaderRoute: typeof FindingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infrastructure-security': {
+      id: '/infrastructure-security'
+      path: '/infrastructure-security'
+      fullPath: '/infrastructure-security'
+      preLoaderRoute: typeof InfrastructureSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lan-security': {
+      id: '/lan-security'
+      path: '/lan-security'
+      fullPath: '/lan-security'
+      preLoaderRoute: typeof LanSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/server-security': {
+      id: '/server-security'
+      path: '/server-security'
+      fullPath: '/server-security'
+      preLoaderRoute: typeof ServerSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/website-security': {
+      id: '/website-security'
+      path: '/website-security'
+      fullPath: '/website-security'
+      preLoaderRoute: typeof WebsiteSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wlan-security': {
+      id: '/wlan-security'
+      path: '/wlan-security'
+      fullPath: '/wlan-security'
+      preLoaderRoute: typeof WlanSecurityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FindingsRoute: FindingsRoute,
+  HistoryRoute: HistoryRoute,
+  InfrastructureSecurityRoute: InfrastructureSecurityRoute,
+  LanSecurityRoute: LanSecurityRoute,
+  ReportsRoute: ReportsRoute,
+  ServerSecurityRoute: ServerSecurityRoute,
+  SettingsRoute: SettingsRoute,
+  WebsiteSecurityRoute: WebsiteSecurityRoute,
+  WlanSecurityRoute: WlanSecurityRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
