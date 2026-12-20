@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Database
+- This Supabase project grants ALL on every new `public` table to `anon`, `authenticated` and `service_role` by default. Every migration that creates a table must `REVOKE ALL ... FROM anon, authenticated` and then grant only what its policies need. Why: RLS alone left stray write grants on `user_roles` and `audit_logs`.
+- Roles live in `public.user_roles` (one row per user); `profiles.role` is a trigger-maintained read-only mirror. Change roles only through `admin_set_user_role` / `admin_revoke_user_role`. Why: prevents self-promotion.
+- `audit_logs` is written only by the `log_audit` trigger and is immutable (trigger-enforced). Never add client insert/update/delete paths to it.
+- Rows from simulation mode are stored with `is_simulated = true` (assets, assessment_sessions, reports); real and simulated rows are never merged in one view without a label.
