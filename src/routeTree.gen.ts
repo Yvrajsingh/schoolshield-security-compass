@@ -14,9 +14,12 @@ import { Route as FindingsRouteImport } from './routes/findings'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as InfrastructureSecurityRouteImport } from './routes/infrastructure-security'
 import { Route as LanSecurityRouteImport } from './routes/lan-security'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PendingRouteImport } from './routes/pending'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ServerSecurityRouteImport } from './routes/server-security'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as WebsiteSecurityRouteImport } from './routes/website-security'
 import { Route as WlanSecurityRouteImport } from './routes/wlan-security'
 
@@ -45,6 +48,16 @@ const LanSecurityRoute = LanSecurityRouteImport.update({
   path: '/lan-security',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PendingRoute = PendingRouteImport.update({
+  id: '/pending',
+  path: '/pending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReportsRoute = ReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
@@ -58,6 +71,11 @@ const ServerSecurityRoute = ServerSecurityRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WebsiteSecurityRoute = WebsiteSecurityRouteImport.update({
@@ -77,9 +95,12 @@ export interface FileRoutesByFullPath {
   '/history': typeof HistoryRoute
   '/infrastructure-security': typeof InfrastructureSecurityRoute
   '/lan-security': typeof LanSecurityRoute
+  '/login': typeof LoginRoute
+  '/pending': typeof PendingRoute
   '/reports': typeof ReportsRoute
   '/server-security': typeof ServerSecurityRoute
   '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/website-security': typeof WebsiteSecurityRoute
   '/wlan-security': typeof WlanSecurityRoute
 }
@@ -89,9 +110,12 @@ export interface FileRoutesByTo {
   '/history': typeof HistoryRoute
   '/infrastructure-security': typeof InfrastructureSecurityRoute
   '/lan-security': typeof LanSecurityRoute
+  '/login': typeof LoginRoute
+  '/pending': typeof PendingRoute
   '/reports': typeof ReportsRoute
   '/server-security': typeof ServerSecurityRoute
   '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/website-security': typeof WebsiteSecurityRoute
   '/wlan-security': typeof WlanSecurityRoute
 }
@@ -102,9 +126,12 @@ export interface FileRoutesById {
   '/history': typeof HistoryRoute
   '/infrastructure-security': typeof InfrastructureSecurityRoute
   '/lan-security': typeof LanSecurityRoute
+  '/login': typeof LoginRoute
+  '/pending': typeof PendingRoute
   '/reports': typeof ReportsRoute
   '/server-security': typeof ServerSecurityRoute
   '/settings': typeof SettingsRoute
+  '/signup': typeof SignupRoute
   '/website-security': typeof WebsiteSecurityRoute
   '/wlan-security': typeof WlanSecurityRoute
 }
@@ -116,9 +143,12 @@ export interface FileRouteTypes {
     | '/history'
     | '/infrastructure-security'
     | '/lan-security'
+    | '/login'
+    | '/pending'
     | '/reports'
     | '/server-security'
     | '/settings'
+    | '/signup'
     | '/website-security'
     | '/wlan-security'
   fileRoutesByTo: FileRoutesByTo
@@ -128,9 +158,12 @@ export interface FileRouteTypes {
     | '/history'
     | '/infrastructure-security'
     | '/lan-security'
+    | '/login'
+    | '/pending'
     | '/reports'
     | '/server-security'
     | '/settings'
+    | '/signup'
     | '/website-security'
     | '/wlan-security'
   id:
@@ -140,9 +173,12 @@ export interface FileRouteTypes {
     | '/history'
     | '/infrastructure-security'
     | '/lan-security'
+    | '/login'
+    | '/pending'
     | '/reports'
     | '/server-security'
     | '/settings'
+    | '/signup'
     | '/website-security'
     | '/wlan-security'
   fileRoutesById: FileRoutesById
@@ -153,9 +189,12 @@ export interface RootRouteChildren {
   HistoryRoute: typeof HistoryRoute
   InfrastructureSecurityRoute: typeof InfrastructureSecurityRoute
   LanSecurityRoute: typeof LanSecurityRoute
+  LoginRoute: typeof LoginRoute
+  PendingRoute: typeof PendingRoute
   ReportsRoute: typeof ReportsRoute
   ServerSecurityRoute: typeof ServerSecurityRoute
   SettingsRoute: typeof SettingsRoute
+  SignupRoute: typeof SignupRoute
   WebsiteSecurityRoute: typeof WebsiteSecurityRoute
   WlanSecurityRoute: typeof WlanSecurityRoute
 }
@@ -197,6 +236,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LanSecurityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pending': {
+      id: '/pending'
+      path: '/pending'
+      fullPath: '/pending'
+      preLoaderRoute: typeof PendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reports': {
       id: '/reports'
       path: '/reports'
@@ -216,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/website-security': {
@@ -241,9 +301,12 @@ const rootRouteChildren: RootRouteChildren = {
   HistoryRoute: HistoryRoute,
   InfrastructureSecurityRoute: InfrastructureSecurityRoute,
   LanSecurityRoute: LanSecurityRoute,
+  LoginRoute: LoginRoute,
+  PendingRoute: PendingRoute,
   ReportsRoute: ReportsRoute,
   ServerSecurityRoute: ServerSecurityRoute,
   SettingsRoute: SettingsRoute,
+  SignupRoute: SignupRoute,
   WebsiteSecurityRoute: WebsiteSecurityRoute,
   WlanSecurityRoute: WlanSecurityRoute,
 }
